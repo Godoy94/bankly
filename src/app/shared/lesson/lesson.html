@@ -1,0 +1,13 @@
+<section class="lesson">
+    <h2 class="lesson__title">{{ heading() }}</h2>
+  
+    <p class="lesson__text">
+      <strong>O quê:</strong> {{ what() }}<br />
+      <strong>Para quê:</strong> {{ why() }}<br />
+      <strong>Onde usamos:</strong> {{ usage() }}
+    </p>
+  
+    @if (code()) {
+      <pre class="lesson__code"><code>{{ code() }}</code></pre>
+    }
+  </section>

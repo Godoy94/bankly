@@ -1,0 +1,54 @@
+<section class="statement">
+  <h2 class="statement__title">Extrato</h2>
+
+  <input
+    class="statement__search"
+    type="search"
+    placeholder="Buscar transação..."
+    [formControl]="search"
+  />
+
+  <div class="statement__filters">
+    <button
+      type="button"
+      class="statement__chip"
+      [class.statement__chip--active]="(filter$ | async) === 'all'"
+      (click)="setFilter('all')"
+    >
+      Todas
+    </button>
+    <button
+      type="button"
+      class="statement__chip"
+      [class.statement__chip--active]="(filter$ | async) === 'credit'"
+      (click)="setFilter('credit')"
+    >
+      Entradas
+    </button>
+    <button
+      type="button"
+      class="statement__chip"
+      [class.statement__chip--active]="(filter$ | async) === 'debit'"
+      (click)="setFilter('debit')"
+    >
+      Saídas
+    </button>
+  </div>
+
+  @if (transactions$ | async; as transactions) {
+    @if (transactions.length) {
+      <p class="statement__balance">
+        Saldo: <strong>{{ balance(transactions) | currency: 'BRL' }}</strong>
+      </p>
+      <ul class="statement__list">
+        @for (t of transactions; track t.id) {
+          <app-transaction-row [transaction]="t" />
+        }
+      </ul>
+    } @else {
+      <p class="statement__loading">Nenhuma transação encontrada.</p>
+    }
+  } @else {
+    <p class="statement__loading">Carregando...</p>
+  }
+</section>

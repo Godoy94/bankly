@@ -1,0 +1,15 @@
+<app-header />
+
+<main class="page">
+  <router-outlet />
+
+  @for (lesson of lessons; track lesson.heading) {
+    <app-lesson
+      [heading]="lesson.heading"
+      [what]="lesson.what"
+      [why]="lesson.why"
+      [usage]="lesson.usage"
+      [code]="lesson.code"
+    />
+  }
+</main>

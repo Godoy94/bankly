@@ -1,0 +1,11 @@
+/* You can add global styles to this file, and also import other style files */
+@use './styles/tokens' as t;
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: t.$color-bg;
+  color: t.$color-text;
+}

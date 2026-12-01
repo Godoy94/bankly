@@ -1,0 +1,67 @@
+@use '../../../styles/tokens' as t;
+
+.pix {
+  background: t.$color-surface;
+  border-radius: t.$radius;
+  padding: t.$space-lg;
+
+  &__title {
+    margin: 0 0 t.$space-md;
+    color: t.$color-primary-dark;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: t.$space-md;
+    max-width: 420px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: t.$color-text;
+    font-weight: 600;
+
+    input {
+      padding: t.$space-sm t.$space-md;
+      border: 1px solid #d1d5db;
+      border-radius: t.$radius;
+      font-size: 1rem;
+      font-weight: 400;
+
+      &:focus {
+        outline: 2px solid t.$color-primary;
+        border-color: transparent;
+      }
+    }
+  }
+
+  &__error {
+    color: #b91c1c;
+    font-weight: 400;
+  }
+
+  &__submit {
+    padding: t.$space-sm t.$space-md;
+    border: none;
+    border-radius: t.$radius;
+    background: t.$color-primary;
+    color: t.$color-surface;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover {
+      background: t.$color-primary-dark;
+    }
+  }
+
+  &__success {
+    margin: t.$space-md 0 0;
+    padding: t.$space-md;
+    border-radius: t.$radius;
+    background: #dcfce7;
+    color: #15803d;
+  }
+}

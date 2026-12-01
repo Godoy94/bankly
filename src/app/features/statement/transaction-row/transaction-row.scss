@@ -1,0 +1,37 @@
+@use '../../../../styles/tokens' as t;
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: t.$space-md 0;
+  border-bottom: 1px solid #e5e7eb;
+  list-style: none;
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__description {
+    font-weight: 600;
+  }
+
+  &__date {
+    font-size: 0.85rem;
+    color: t.$color-muted;
+  }
+
+  &__amount {
+    font-weight: 700;
+
+    &--credit {
+      color: #15803d;
+    }
+
+    &--debit {
+      color: #b91c1c;
+    }
+  }
+}

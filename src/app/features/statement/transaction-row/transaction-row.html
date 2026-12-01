@@ -1,0 +1,15 @@
+<li class="row">
+    <div class="row__info">
+      <span class="row__description">{{ transaction().description }}</span>
+      <span class="row__date">{{ transaction().date | date: 'dd/MM/yyyy' }}</span>
+    </div>
+  
+    <span
+      class="row__amount"
+      [class.row__amount--credit]="transaction().type === 'credit'"
+      [class.row__amount--debit]="transaction().type === 'debit'"
+    >
+      {{ transaction().type === 'debit' ? '-' : '+' }}
+      {{ transaction().amount | currency: 'BRL' }}
+    </span>
+  </li>

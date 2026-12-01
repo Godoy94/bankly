@@ -1,0 +1,43 @@
+@use '../styles/tokens' as t;
+
+.page {
+  max-width: 900px;
+  margin: t.$space-lg auto;
+  padding: 0 t.$space-md;
+}
+
+.lesson {
+  background: t.$color-surface;
+  border-radius: t.$radius;
+  padding: t.$space-lg;
+  border-left: 4px solid t.$color-primary;
+
+  &__title {
+    margin: 0 0 t.$space-sm;
+    color: t.$color-primary-dark;
+  }
+
+  &__text {
+    margin: 0 0 t.$space-md;
+    line-height: 1.6;
+  }
+
+  &__subtitle {
+    margin: t.$space-md 0 t.$space-sm;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: t.$color-muted;
+  }
+
+  &__code {
+    margin: 0;
+    padding: t.$space-md;
+    background: t.$code-bg;
+    color: t.$code-text;
+    border-radius: t.$radius;
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,41 @@
+<section class="pix">
+    <h2 class="pix__title">Pix</h2>
+  
+    <form class="pix__form" [formGroup]="form" (ngSubmit)="submit()">
+      <label class="pix__field">
+        Chave Pix
+        <input type="text" formControlName="key" placeholder="CPF, e-mail ou telefone" />
+        @if (form.controls.key.touched && form.controls.key.errors; as errors) {
+          <small class="pix__error">
+            @if (errors['required']) {
+              Informe a chave Pix.
+            } @else if (errors['minlength']) {
+              A chave precisa ter ao menos 5 caracteres.
+            }
+          </small>
+        }
+      </label>
+  
+      <label class="pix__field">
+        Valor (R$)
+        <input type="number" formControlName="amount" step="0.01" />
+        @if (form.controls.amount.touched && form.controls.amount.errors) {
+          <small class="pix__error">O valor precisa ser maior que zero.</small>
+        }
+      </label>
+  
+      <label class="pix__field">
+        Descrição (opcional)
+        <input type="text" formControlName="description" />
+        @if (form.controls.description.errors) {
+          <small class="pix__error">A descrição pode ter no máximo 60 caracteres.</small>
+        }
+      </label>
+  
+      <button class="pix__submit" type="submit">Enviar Pix</button>
+    </form>
+  
+    @if (result()) {
+      <p class="pix__success">{{ result() }}</p>
+    }
+  </section>
